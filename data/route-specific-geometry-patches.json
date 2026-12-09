@@ -3,6 +3,78 @@
   "baseline_artifact": 15127152485,
   "osm_snapshot_sha256": "5bb7368e85d7f2bf5410b31c65740406d563fae1794f53eb0e000843ba4ba861",
   "routes": {
+    "1": {
+      "status": "route_specific_patch_candidate",
+      "patches": [
+        {
+          "label": "Return along C40 through actual stadium roundabout",
+          "start_index": 272,
+          "end_index": 339,
+          "nodes": [
+            1186018029,
+            988277499,
+            7766363448,
+            2300360935,
+            9342582281,
+            1186018367,
+            5960265377,
+            5960265376,
+            1186018033,
+            9455039007,
+            1186018368,
+            1186018077,
+            988278906,
+            12206375162,
+            2236374917,
+            9932725351,
+            2236374913,
+            8509332065,
+            2236374929,
+            2236374932,
+            2236374908,
+            2236374931,
+            2236127107,
+            9932725340,
+            2236127122,
+            2236127112,
+            2236127115,
+            2236127125,
+            2236127104,
+            988277194,
+            2240249042,
+            2240249052,
+            2240249038,
+            1203359563,
+            1656650328,
+            988279149,
+            988278895,
+            9432751154,
+            1203359520,
+            2235836670,
+            2235836671,
+            7765526791,
+            9430769211
+          ]
+        }
+      ],
+      "anchor_updates": [
+        {
+          "sequence": 6,
+          "node": 2236374925,
+          "status": "actual_roundabout_outward"
+        },
+        {
+          "sequence": 34,
+          "node": 2236374917,
+          "status": "actual_roundabout_return"
+        }
+      ],
+      "remaining": [
+        "D47/C40 and D47/K16 not mapped by name",
+        "C37C repeated legal junctions not mapped by name",
+        "Villa David origin candidate only"
+      ]
+    },
     "3": {
       "status": "route_specific_patch_candidate",
       "patches": [
@@ -390,6 +462,133 @@
         "Villa David origin weak"
       ]
     },
+    "12": {
+      "status": "route_specific_patch_candidate",
+      "patches": [
+        {
+          "label": "Bendicion to mapped Carrera 7 Oeste",
+          "start_index": 0,
+          "end_index": 41,
+          "nodes": [
+            3913934156,
+            3913934155,
+            3913935458,
+            3913935440,
+            3913935957,
+            3913934153,
+            4112771078,
+            3913935478,
+            7768632134,
+            3913935488,
+            7768632135,
+            3913935470,
+            3913935459,
+            3913935492,
+            7768625664,
+            3913935486,
+            7768625652,
+            7768625640,
+            3913935466,
+            3913935480,
+            3913935481,
+            7768625680,
+            7768632144,
+            7768625681,
+            7768625682,
+            7768625683,
+            987962702,
+            7768208347,
+            987962902,
+            987962721,
+            987963732,
+            987963930,
+            7768208356,
+            7768208357,
+            987963572,
+            987962478,
+            987963533,
+            987962529,
+            987962287,
+            1722513212,
+            987964173
+          ]
+        },
+        {
+          "label": "Unnamed northbound continuation of Carrera 1 to west approach of Calle 40",
+          "start_index": 68,
+          "end_index": 112,
+          "nodes": [
+            7767854441,
+            7767854440,
+            7767854472,
+            7767854471,
+            7767854470,
+            7767854469,
+            7767854468,
+            7767854467,
+            7767854466,
+            7767854435,
+            7767854475,
+            9340218080,
+            12958557334,
+            12958557338,
+            12147891531,
+            3465660219,
+            3286301856,
+            3286301849,
+            3286301848,
+            13415055708,
+            3286378578,
+            13415055709,
+            13415055704,
+            6309491814,
+            9393689010,
+            3465656643,
+            7767680905,
+            3286382878,
+            3286382879,
+            9339876345,
+            3465656642,
+            9339876340,
+            3286378582,
+            9339876336,
+            9393689008,
+            9393689005,
+            9342582272,
+            3286378579,
+            3286378278,
+            3286378274,
+            3286378275,
+            3286402397,
+            3286378277,
+            3286377857,
+            12875657963,
+            3286377859,
+            3286377860,
+            987962577,
+            987962418
+          ]
+        }
+      ],
+      "anchor_updates": [
+        {
+          "sequence": 9,
+          "node": 3286301848,
+          "status": "C40_west_approach_hypothesis"
+        },
+        {
+          "sequence": 23,
+          "node": 3286301850,
+          "status": "C40_west_approach_return_hypothesis"
+        }
+      ],
+      "remaining": [
+        "C65 and K9 oeste exact intersections unverified",
+        "C61/K9 oeste and C50 western crossings unverified",
+        "C40/K1 via unnamed continuation remains hypothesis",
+        "La Bendicion origin candidate only"
+      ]
+    },
     "13": {
       "status": "route_specific_patch_candidate",
       "patches": [
@@ -533,6 +732,149 @@
         "C60/K5 names not exact in OSM",
         "Entrada Llano Lindo on return unverified; alternative via K5A oeste/C60 introduces immediate reversal and was rejected"
       ]
+    },
+    "14": {
+      "status": "route_specific_patch_candidate",
+      "patches": [
+        {
+          "label": "Restore eastern loop via mapped K38 and K39",
+          "start_index": 232,
+          "end_index": 239,
+          "nodes": [
+            992802086,
+            9980515668,
+            992803404,
+            993706160,
+            1003865151,
+            6439116731,
+            1003865244,
+            10910539592,
+            9315016212,
+            9315016209,
+            992803107,
+            9314803761,
+            7762117694,
+            9294994257,
+            9339564387,
+            1183039655,
+            1183039840,
+            9294994258,
+            7762227077,
+            9339564374,
+            9315262874,
+            9339564376,
+            993706243,
+            13417450035,
+            13417450036,
+            993706250,
+            1003935391,
+            7762257151,
+            9314803773,
+            1003935373,
+            1003935350,
+            1203623745,
+            9343594094,
+            9343594093,
+            9343594092,
+            9343594091,
+            9343594090,
+            993706229,
+            993706303,
+            1203623747,
+            1203623741,
+            1183039789,
+            993706250,
+            13417450036,
+            13417450035,
+            993706243,
+            9339564376,
+            9315262874,
+            9339564374,
+            7762227077,
+            9294994258,
+            1183039840,
+            1183039655,
+            9339564387,
+            9294994257,
+            7762117694,
+            9314803761,
+            992803107,
+            7762227064,
+            6439116738,
+            7762261947,
+            7762261949,
+            992802545,
+            9343594077,
+            9314803749,
+            1003855679,
+            992803276,
+            1003855676,
+            992802405,
+            7762409130,
+            992803613,
+            13520951456,
+            13520951461,
+            13520951462,
+            13520951463,
+            13520951464,
+            13520951465,
+            13520951466,
+            13520951459,
+            13520951458,
+            992803877,
+            13520951455,
+            992802703
+          ]
+        },
+        {
+          "label": "Remove redundant return interchange lap",
+          "start_index": 327,
+          "end_index": 346,
+          "nodes": [
+            2242720127
+          ]
+        }
+      ],
+      "anchor_updates": [
+        {
+          "sequence": 12,
+          "node": 993706250,
+          "status": "K38_C11_historical_Sirivana_corridor_hypothesis"
+        },
+        {
+          "sequence": 13,
+          "node": 9343594094,
+          "status": "unnamed_connector_between_C16_and_C19_not_confirmed_C18"
+        },
+        {
+          "sequence": 14,
+          "node": 9343594090,
+          "status": "unnamed_connector_K39_not_confirmed_C18"
+        },
+        {
+          "sequence": 15,
+          "node": 1183039789,
+          "status": "K39_C11_historical_Sirivana_corridor_hypothesis"
+        },
+        {
+          "sequence": 19,
+          "node": 9170236213,
+          "status": "exact_C9_marginal_present"
+        },
+        {
+          "sequence": 23,
+          "node": 2242720127,
+          "status": "return_interchange_approach"
+        }
+      ],
+      "remaining": [
+        "C16 to historic Via a Sirivana connection unresolved; mapped C11 approach is provisional",
+        "C18 historic name not mapped in eastern neighborhood; unnamed way 1012763864 chosen as a hypothesis",
+        "Entrada La Decision C15/K8 twice and K14/Marginal unresolved",
+        "La Guafilla origin and direction turnaround unverified",
+        "No independent reference shape"
+      ]
     }
-  }
+  },
+  "baseline_artifact_sha256": "69409709db3d0bbf259550c70a194923d4c34f422ab82cc531d8c0445ac42c9b"
 }

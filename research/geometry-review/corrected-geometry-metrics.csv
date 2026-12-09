@@ -1,0 +1,15 @@
+route_id,baseline_projected_m,corrected_projected_m,vertices,immediate_reversals,repeated_directed_m,closed,all_edges_present,previously_matched_anchors_in_order,review_status
+1,18532.4,18118.9,337,0,157.9,true,true,true,route_specific_patch_candidate
+2,23624,23624,487,0,114.6,true,true,true,unreviewed_baseline_candidate
+3,25218.1,24255.7,506,0,485,true,true,true,route_specific_patch_candidate
+4,19111.3,19111.3,430,0,83.3,true,true,true,unreviewed_baseline_candidate
+5,21027,21027,470,2,76.6,true,true,true,unreviewed_baseline_candidate
+6,15518.7,14259.3,337,0,0,true,true,true,legal_draft_geometry_reviewed
+7,14004.1,14004.1,218,0,0,true,true,true,legal_draft_geometry_reviewed
+8,17807.1,17553.9,322,0,421.4,true,true,true,route_specific_patch_candidate
+9,20663.2,20663.2,437,0,0,true,true,true,unreviewed_baseline_candidate
+10,15324.9,15324.9,213,0,0,true,true,true,legal_draft_geometry_reviewed
+11,19224.1,19224.1,343,0,0,true,true,true,reviewed_partial
+12,22817.8,22940,463,0,43.1,true,true,true,route_specific_patch_candidate
+13,23162.7,22200.4,446,0,183.2,true,true,true,route_specific_patch_candidate
+14,21045.4,23392.4,497,0,25,true,true,true,route_specific_patch_candidate

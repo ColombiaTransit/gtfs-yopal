@@ -28,12 +28,16 @@ def main():
         if t=="way" and allowed(w.get("tags",{})) and all(n in nodes for n in w.get("nodes",[])):
             for seq in orientations(w):
                 edges.update(zip(seq,seq[1:]))
+    if hashlib.sha256(args.artifact.read_bytes()).hexdigest()!=reg["baseline_artifact_sha256"]:
+        raise SystemExit("Baseline artifact hash mismatch; explicit review required")
     with zipfile.ZipFile(args.artifact) as z:
         features=json.loads(z.read("all-route-candidates.geojson"))
+        baseline_reports={str(r["route_id"]):r for r in json.loads(z.read("circuit-reconstruction-report.json"))}
     by={f["properties"]["route_id"]:f for f in features["features"]}
     if set(by)!={str(i) for i in range(1,15)}:raise ValueError("Unexpected baseline coverage")
     report=[]
-    for rid,review in reg["routes"].items():
+    for rid in sorted(by,key=int):
+        review=reg["routes"].get(rid,{"status":"unreviewed_baseline_candidate","patches":[],"remaining":["Route-specific review pending"]})
         feature=by[rid];geom=feature["geometry"]["coordinates"]
         candidates=[coord_to_nodes.get(tuple(c),[]) for c in geom]
         # Baseline coordinates must identify a directed edge chain. Resolve duplicate
@@ -55,7 +59,14 @@ def main():
             if not all((a,b) in edges for a,b in zip(new,new[1:])):raise ValueError("Patch uses forbidden/missing directed edge for "+rid)
             chain[s:e+1]=new
         if chain[0]!=chain[-1] or not all((a,b) in edges for a,b in zip(chain,chain[1:])):raise ValueError("Invalid patched circuit")
-        if any(a["node"] not in chain for a in review.get("anchor_updates",[])):raise ValueError("Review anchor missing")
+        updates={a["sequence"]:a["node"] for a in review.get("anchor_updates",[])}
+        if any(n not in chain for n in updates.values()):raise ValueError("Review anchor missing")
+        cursor=0
+        original={a["sequence"]:a["osm_node_id"] for a in baseline_reports[rid]["anchors"]}
+        original.update(updates)
+        for seq,node in sorted(original.items()):
+            try:cursor=chain.index(node,cursor)
+            except ValueError:raise ValueError(f"Route {rid}: waypoint {seq} no longer present in order") from None
         def measures(path):
             d=lambda a,b:distance(nodes[a],nodes[b])
             return {"length_m":round(sum(d(a,b) for a,b in zip(path,path[1:])),1),
