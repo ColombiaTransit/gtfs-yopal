@@ -1,0 +1,15 @@
+route_id,length_m,nearby_locations,own_same_way,own_preferred_road_hypotheses,shared_edge_hypotheses,selected_candidate_count,max_gap_m_including_endpoints,verified_operational_stops,release_ready
+1,18106.4,8,0,0,1,1,9469.4,0,false
+2,23745.3,47,7,8,2,17,6646.6,0,false
+3,24239.3,81,4,12,1,17,4498.6,0,false
+4,19135.9,36,0,0,4,4,11299.7,0,false
+5,21136.1,37,0,0,4,4,8098.9,0,false
+6,14249.5,27,0,0,5,5,7497.2,0,false
+7,13994.5,16,0,0,3,3,6702.7,0,false
+8,17542.0,22,0,0,2,2,7361.7,0,false
+9,21557.1,33,0,0,1,1,12033.7,0,false
+10,15314.3,19,0,0,5,5,5784.6,0,false
+11,19211.0,14,0,0,1,1,10485.8,0,false
+12,22924.4,34,0,0,0,0,22924.4,0,false
+13,22185.2,61,8,6,1,15,6538.3,0,false
+14,23376.7,15,0,0,3,3,13560.4,0,false

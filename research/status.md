@@ -88,3 +88,7 @@ See [research-closure.md](research-closure.md) for the final bounded legal check
 ## Route-by-route geometry review
 
 Run 45838773589: 14 candidate circuits, 386/478 linked points, 92 unresolved. Freeze general reconstruction. See [geometry-review](geometry-review/README.md): R10 retained as reviewed legal-draft candidate, R6 and R7 reviewed with specific geometry/source gaps outstanding. No operational route approved. Other eleven routes remain for specific review. No new general research or workflow rerun.
+
+## Stop model — 2026-12-09
+
+[Stop-model review](stop-model/README.md): all 14 corrected circuits evaluated against 130 candidate locations, 680 near passages, 78 selected review associations across 40 location IDs; zero verified boarding stops. No automated GTFS inclusion. Missing official stop maps are the single targeted evidence gate; proceed with route driving-time modeling separately. No general research restart.

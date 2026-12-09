@@ -1,0 +1,3 @@
+route_id,candidate_a,candidate_b,along_route_separation_m,source_coordinate_separation_m,decision
+3,YOP-HIST-R3-053,YOP-HIST-R13-039,0.44,5.35,duplicate_or_same_pass_review_no_auto_merge
+13,YOP-HIST-R3-053,YOP-HIST-R13-039,0.44,5.35,duplicate_or_same_pass_review_no_auto_merge
