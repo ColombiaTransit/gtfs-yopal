@@ -1,0 +1,51 @@
+name: Rebuild Yopal GraphHopper candidates
+on:
+  push:
+    branches:
+      - rebuild-graphhopper-circuits-20261210
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install 'requests>=2.32,<3' 'shapely>=2,<3'
+      - name: Test recovery and routing guards
+        run: python -m unittest discover -s tests -p test_graphhopper_rebuild.py -v
+      - name: Download exact available baseline artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(gh api repos/ColombiaTransit/gtfs-yopal/actions/artifacts/16307618877 --jq .workflow_run.id)" = 48352987208
+          test "$(gh api repos/ColombiaTransit/gtfs-yopal/actions/artifacts/16307618877 --jq .digest)" = sha256:cf2d324002240ea5df6f5238ffc0c6d2dd753b94a0789128cd39649c4e3a2951
+          gh run download 48352987208 --repo ColombiaTransit/gtfs-yopal --name yopal-geometry-candidates --dir baseline
+      - name: Check existing circuit and patch nodes on private Overpass
+        env:
+          API_OVERPASS: ${{ vars.API_OVERPASS }}
+          CF_ACCESS_CLIENT_ID: ${{ secrets.CF_ACCESS_CLIENT_ID }}
+          CF_ACCESS_CLIENT_SECRET: ${{ secrets.CF_ACCESS_CLIENT_SECRET }}
+        run: python scripts/fetch_osm.py
+      - name: Recover reviewed reference circuits
+        run: python scripts/recover_route_references.py --baseline-dir baseline --osm build/osm.json --out build/graphhopper-rebuild
+      - name: Route recovered candidates on GraphHopper bus
+        env:
+          GRAPHHOPPER_URL: ${{ vars.GRAPHHOPPER_URL }}
+          GRAPHHOPPER_PROFILE: ${{ vars.GRAPHHOPPER_PROFILE || 'bus' }}
+          CF_ACCESS_CLIENT_ID: ${{ secrets.CF_ACCESS_CLIENT_ID }}
+          CF_ACCESS_CLIENT_SECRET: ${{ secrets.CF_ACCESS_CLIENT_SECRET }}
+        run: python scripts/rebuild_graphhopper_candidates.py --folder build/graphhopper-rebuild
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: yopal-graphhopper-rebuild-research
+          path: build/graphhopper-rebuild/
+          if-no-files-found: warn
+          retention-days: 90
