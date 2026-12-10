@@ -1,0 +1,82 @@
+name: Publish validated Yopal research prerelease
+on:
+  push:
+    branches:
+      - publish-research-v0.1.0-alpha.1
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/publish-research-v0.1.0-alpha.1'
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ColombiaTransit/gtfs-yopal
+      TARGET: 9203885b1b804ae51bf8ca1975f9ad0d7a9c5dbc
+      TESTED: bae48d7e89b82cd821812e67c5202e4965380944
+      TAG: v0.1.0-alpha.1
+      RUN_ID: '48648714171'
+      ARTIFACT_ID: '16457545659'
+    steps:
+      - name: Confirm exact successful research build and merged tree
+        run: |
+          set -euo pipefail
+          test "$(gh api "repos/$REPO/actions/runs/$RUN_ID" --jq .conclusion)" = success
+          test "$(gh api "repos/$REPO/actions/runs/$RUN_ID" --jq .head_sha)" = "$TESTED"
+          test "$(gh api "repos/$REPO/git/commits/$TESTED" --jq .tree.sha)" = "$(gh api "repos/$REPO/git/commits/$TARGET" --jq .tree.sha)"
+          test "$(gh api "repos/$REPO/pulls/4" --jq .merged)" = true
+          test "$(gh api "repos/$REPO/actions/artifacts/$ARTIFACT_ID" --jq .workflow_run.id)" = "$RUN_ID"
+          test "$(gh api "repos/$REPO/actions/artifacts/$ARTIFACT_ID" --jq .digest)" = sha256:01579d7dd685d35f5b419656568f77c3531ad423af5d74418010413955a08cf8
+          gh run download "$RUN_ID" --repo "$REPO" --name yopal-validated-research-prerelease --dir release
+      - name: Verify package identity and no passenger feed
+        run: |
+          set -euo pipefail
+          cd release
+          sha256sum -c yopal-research.zip.sha256
+          python - <<'PY'
+          import json,zipfile,hashlib
+          from pathlib import Path
+          summary=json.loads(Path("release-summary.json").read_text())
+          assert summary["route_candidates"]==14 and summary["official_windows"]==42
+          assert summary["accepted_graphhopper_driving_candidates"]==12
+          assert summary["reference_only_routes"]==["3","13"]
+          assert summary["verified_operational_stops"]==0 and not summary["feed_created"]
+          assert summary["release_status"]=="research_only_no_passenger_gtfs"
+          with zipfile.ZipFile("yopal-research.zip") as z:
+              assert z.testzip() is None
+              assert not any(n.lower().endswith(".zip") or n.rsplit("/",1)[-1] in ("stops.txt","stop_times.txt","trips.txt","frequencies.txt") for n in z.namelist())
+              assert json.loads(z.read("release-summary.json"))==summary
+              assert hashlib.sha256(z.read("recovered-reference.geojson")).hexdigest()==summary["reference_sha256"]
+              assert len(json.loads(z.read("recovered-reference.geojson"))["features"])==14
+              assert len(json.loads(z.read("graphhopper-candidates.geojson"))["features"])==12
+              assert not any(n.get("totalNotices",0) for n in json.loads(z.read("SYNTHETIC-fixture-validation-report.json"))["notices"] if n["severity"]=="ERROR")
+          PY
+      - name: Publish research package
+        run: |
+          set -euo pipefail
+          cat >/tmp/notes.md <<'NOTES'
+          # Yopal urban bus research — v0.1.0-alpha.1
+
+          **Research prerelease, NOT a passenger GTFS feed.** Download `yopal-research.zip`.
+
+          - 14 recovered route-reference circuits, based on the legal itineraries and independently reconstructed OpenStreetMap geometry.
+          - 12 complete GraphHopper bus driving candidates pass the geometry, seam and ordered-anchor checks. Routes 3 and 13 retain reference geometry only, with rejected routing diagnostics and separately labeled illustrative speed scenarios.
+          - 42 legal maximum-headway/day-type service windows from Decreto 090/2019, and the 2026 COP 2700 fare.
+          - 130 candidate stop locations, 78 selected review visits, zero verified operational stops.
+          - 15 unit tests passed. The synthetic generator fixture has zero validator errors; its warnings concern expiry, missing contact information and case. This is not validation of a real passenger timetable, and no synthetic feed is distributed.
+          - Research includes route geometry, estimated driving times, legal schedule-plan CSVs, source and stop-review documentation, SHA-256 and QA reports.
+
+          Actual route operations and designated boarding locations still require confirmation. Do not use the incomplete research tables in a journey planner. No invented stops, automatic Flex, or unsupported 2027 tariff.
+
+          Geometry: © OpenStreetMap contributors, ODbL, https://www.openstreetmap.org/copyright.
+
+          Validated build: https://github.com/ColombiaTransit/gtfs-yopal/actions/runs/48648714171
+          NOTES
+          if gh release view "$TAG" --repo "$REPO" >/dev/null 2>&1; then
+            echo "Existing release; refusing overwrite"
+            exit 1
+          fi
+          gh release create "$TAG" --repo "$REPO" --target "$TARGET" --title "Yopal research v0.1.0-alpha.1 (not GTFS)" --prerelease --latest=false --notes-file /tmp/notes.md release/yopal-research.zip release/yopal-research.zip.sha256 release/release-summary.json
+          gh release view "$TAG" --repo "$REPO" --json url,isPrerelease,assets
