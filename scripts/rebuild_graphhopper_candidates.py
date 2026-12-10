@@ -17,19 +17,89 @@ import requests
 from probe_circuit_drive_times import LON_SCALE,LAT_SCALE,endpoint,qa,via
 
 MAX_CHUNK=1500
-MIN_CHUNK=250
+MIN_CHUNK=100
 
 
-def ordered_passage(line,points,tolerance=25):
-    """Match the ordered via chain, allowing only nondecreasing chainage."""
+def earliest_passage(coords, cumulative, point, lo, hi, tolerance):
+    """Earliest feasible chainage inside the point's tolerance disc.
+
+    Unlike projecting to the closest later occurrence, this cannot jump past
+    a valid earlier occurrence on a loop or overlapping street.
+    """
+    from bisect import bisect_right
+    px,py=point.x,point.y
+    for i in range(max(0,bisect_right(cumulative,lo)-1),len(coords)-1):
+        start,end=cumulative[i:i+2]
+        if start>hi:
+            break
+        if end<lo or end<=start:
+            continue
+        x,y=coords[i];u,v=coords[i+1][0]-x,coords[i+1][1]-y
+        l=end-start
+        along=((px-x)*u+(py-y)*v)/l
+        perp2=max(0.0,(px-x)**2+(py-y)**2-along**2)
+        if perp2>tolerance*tolerance:
+            continue
+        delta=math.sqrt(max(0.0,tolerance*tolerance-perp2))
+        left=max(start,lo,start+along-delta)
+        right=min(end,hi,start+along+delta)
+        if left<=right+1e-8:
+            return min(right,left)
+    if lo<=line_end(cumulative)<=hi and point.distance(Point(coords[-1]))<=tolerance:
+        return line_end(cumulative)
+    return None
+
+
+def line_end(cumulative):
+    return cumulative[-1]
+
+
+def ordered_passage(line,points,tolerance=25,windows=None):
+    """Test existence of ordered passages; optionally constrain chainage."""
+    coords=list(line.coords)
+    cum=[0.0]
+    for a,b in zip(coords,coords[1:]):
+        cum.append(cum[-1]+math.hypot(b[0]-a[0],b[1]-a[1]))
     cursor=0.0
-    for p in points:
-        tail=substring(line,cursor,line.length)
-        if tail.is_empty or tail.distance(p)>tolerance:
+    if windows is None:
+        windows=[(0,cum[-1])]*len(points)
+    if len(windows)!=len(points):
+        raise ValueError("Anchor/window mismatch")
+    for p,(lo,hi) in zip(points,windows):
+        cursor=earliest_passage(coords,cum,p,max(cursor,lo,0.0),min(hi,cum[-1]),tolerance)
+        if cursor is None:
             return False
-        progress=0.0 if tail.geom_type=="Point" else tail.project(p)
-        cursor=min(line.length,cursor+progress)
     return True
+
+
+def anchor_windows(reference, anchors, pieces):
+    """Restrict each legal anchor to the corresponding routed chunk.
+
+    The accepted chunk length ratio bounds scale error, but internal
+    chainage can differ. The anchor must lie within the matching chunk,
+    with at most 50m of along-route seam allowance.
+    """
+    coords=list(reference.coords)
+    cum=[0.0]
+    for a,b in zip(coords,coords[1:]):
+        cum.append(cum[-1]+math.hypot(b[0]-a[0],b[1]-a[1]))
+    from bisect import bisect_left
+    ref_ends=[];routed_ranges=[];ref_pos=0.0;routed_pos=0.0;previous=None
+    for line,d in pieces:
+        if previous is not None:
+            routed_pos+=Point(previous).distance(Point(line.coords[0]))
+        ref_pos+=d["reference_m"]
+        ref_ends.append(ref_pos)
+        routed_ranges.append((routed_pos,routed_pos+line.length))
+        routed_pos+=line.length
+        previous=line.coords[-1]
+    result=[]
+    for a in anchors:
+        pos=cum[a["vertex_index"]]
+        j=min(len(ref_ends)-1,bisect_left(ref_ends,pos))
+        lo,hi=routed_ranges[j]
+        result.append((max(0,lo-50),hi+50))
+    return result
 
 
 def query(session,url,profile,reference,step=150):
@@ -73,7 +143,7 @@ def segment(session,url,profile,ref,depth=0):
     line,d=query(session,url,profile,ref,150 if depth==0 else 75)
     if line is not None:
         return [(line,d)],[d]
-    if d.get("reason")!="geometry_or_via_order_mismatch" or depth>=2 or ref.length<2*MIN_CHUNK:
+    if d.get("reason") not in ("geometry_or_via_order_mismatch","implausible_drive_time") or depth>=3 or ref.length<2*MIN_CHUNK:
         return None,[d]
     a,qa1=segment(session,url,profile,substring(ref,0,ref.length/2),depth+1)
     if a is None:
@@ -134,7 +204,10 @@ def run(folder):
                 actual=LineString(coords)
                 full=qa(reference,actual)
                 anchors=[Point(reference.coords[a["vertex_index"]]) for a in f["properties"]["ordered_anchors"]]
-                if full["accepted"] and ordered_passage(actual,anchors,50):
+                windows=anchor_windows(reference,f["properties"]["ordered_anchors"],pieces)
+                anchor_ok=ordered_passage(actual,anchors,50,windows)
+                row.update(full_geometry_qa=full,ordered_legal_anchors=anchor_ok)
+                if full["accepted"] and anchor_ok:
                     elapsed=round(sum(d["drive_seconds"] for _,d in pieces))
                     row.update(accepted=True,drive_seconds=elapsed,full_geometry_qa=full)
                     output.append({"type":"Feature","properties":{"route_id":rid,"approved":False,

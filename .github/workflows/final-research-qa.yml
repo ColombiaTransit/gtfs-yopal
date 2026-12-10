@@ -1,0 +1,66 @@
+name: Final Yopal research QA
+on:
+  push:
+    branches:
+      - finalize-research-circuits-20261210
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install 'requests>=2.32,<3' 'shapely>=2,<3' 'holidays>=0.80,<1'
+      - name: Run all offline tests
+        run: python -m unittest discover -s tests -v
+      - name: Restore exact recovered circuits from successful run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(gh api repos/ColombiaTransit/gtfs-yopal/actions/artifacts/16456798471 --jq .digest)" = sha256:38d7eaf2785b96f19bd948edbeb5a88ec66ade86d86200cc30394fe420ec4a24
+          test "$(gh api repos/ColombiaTransit/gtfs-yopal/actions/artifacts/16456798471 --jq .workflow_run.id)" = 48647309418
+          gh run download 48647309418 --repo ColombiaTransit/gtfs-yopal --name yopal-graphhopper-rebuild-research --dir build/final-research
+      - name: Recompute complete circuit driving times
+        env:
+          GRAPHHOPPER_URL: ${{ vars.GRAPHHOPPER_URL }}
+          GRAPHHOPPER_PROFILE: ${{ vars.GRAPHHOPPER_PROFILE || 'bus' }}
+          CF_ACCESS_CLIENT_ID: ${{ secrets.CF_ACCESS_CLIENT_ID }}
+          CF_ACCESS_CLIENT_SECRET: ${{ secrets.CF_ACCESS_CLIENT_SECRET }}
+        run: python scripts/rebuild_graphhopper_candidates.py --folder build/final-research
+      - name: Legal schedule and illustrative fallback scenarios
+        run: |
+          python scripts/audit_circuit_times.py --out build/final-research
+          python scripts/generate_gtfs.py --mode plan --start 2026-12-10 --end 2026-12-31 --out build/final-research
+          python scripts/generate_gtfs.py --mode fixture --start 2026-12-10 --end 2026-12-31 --out build/fixture
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Validate synthetic generator fixture only
+        run: |
+          curl --fail --location --retry 3 -o validator.jar https://github.com/MobilityData/gtfs-validator/releases/download/v8.0.1/gtfs-validator-8.0.1-cli.jar
+          echo "19293ddd9b6f954f216d4f12054bd8a3232921751c4484339e339764a91000e2  validator.jar" | sha256sum -c -
+          java -jar validator.jar -i build/fixture/gtfs-yopal-SYNTHETIC-TEST.zip -o build/fixture-validation
+          python - <<'PY'
+          import json
+          r=json.load(open('build/fixture-validation/report.json'))
+          for n in r['notices']:
+              print(n['severity'],n['code'],n['totalNotices'])
+          assert not any(n['totalNotices'] for n in r['notices'] if n['severity']=='ERROR')
+          PY
+          cp build/fixture-validation/report.json build/final-research/SYNTHETIC-fixture-validation-report.json
+      - name: Prepare research package (no GTFS feed)
+        run: python scripts/package_research_prerelease.py --folder build/final-research
+      - uses: actions/upload-artifact@v4
+        with:
+          name: yopal-validated-research-prerelease
+          path: build/release/
+          if-no-files-found: error
+          retention-days: 7

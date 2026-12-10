@@ -24,3 +24,17 @@ class RecoveryTests(unittest.TestCase):
         line=LineString([(0,0),(100,0),(200,0)])
         self.assertTrue(ordered_passage(line,[Point(10,0),Point(100,0),Point(190,0)],1))
         self.assertFalse(ordered_passage(line,[Point(190,0),Point(10,0)],1))
+
+
+    def test_loop_earliest_feasible_not_nearest_later(self):
+        line=LineString([(0,0.4),(100,0),(100,100),(0,100),(0,0)])
+        self.assertTrue(ordered_passage(line,[Point(0,0),Point(100,0),Point(0,0)],1))
+
+    def test_repeated_passage_window(self):
+        line=LineString([(0,0),(100,0),(100,100),(0,100),(0,0)])
+        self.assertTrue(ordered_passage(line,[Point(0,0),Point(100,0),Point(0,0)],1,[(0,10),(90,110),(390,410)]))
+        self.assertFalse(ordered_passage(line,[Point(0,0),Point(100,0)],1,[(390,410),(90,110)]))
+
+    def test_missed_anchor(self):
+        line=LineString([(0,0),(100,0)])
+        self.assertFalse(ordered_passage(line,[Point(50,51)],50))
