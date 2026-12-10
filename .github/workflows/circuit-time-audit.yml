@@ -1,0 +1,33 @@
+name: Yopal circuit time research
+on:
+  push:
+    paths:
+      - 'scripts/audit_circuit_times.py'
+      - 'scripts/probe_circuit_drive_times.py'
+      - 'tests/test_circuit_time_audit.py'
+      - 'research/geometry-review/corrected-geometry-metrics.csv'
+      - 'research/decreto_090_2019_service_windows.csv'
+      - 'research/route8-observed-travel-times.csv'
+      - 'research/stop-model/stop-coverage.csv'
+      - '.github/workflows/circuit-time-audit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install 'requests>=2.32,<3' 'shapely>=2,<3'
+      - run: python -m unittest discover -s tests -p test_circuit_time_audit.py -v
+      - run: python scripts/audit_circuit_times.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: yopal-circuit-time-scenarios
+          path: build/circuit-time-audit/
+          if-no-files-found: error
+          retention-days: 7
