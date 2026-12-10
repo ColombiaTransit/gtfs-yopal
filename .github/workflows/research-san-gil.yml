@@ -1,0 +1,28 @@
+name: Research San Gil InfoBusetas
+on:
+  push:
+    branches: ['research/san-gil']
+    paths:
+      - '.github/workflows/research-san-gil.yml'
+      - 'scripts/probe_san_gil.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m py_compile scripts/probe_san_gil.py
+          python scripts/probe_san_gil.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: san-gil-infobusetas-research
+          path: san-gil-research/
+          retention-days: 7
