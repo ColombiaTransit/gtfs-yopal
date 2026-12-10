@@ -112,6 +112,14 @@ def route_chunk(session,url,profile,reference):
 
 def run(shapes,out):
     circuits=checked_geometry(shapes.read_bytes())
+    return run_circuits(circuits,out,EXPECTED_SHA,"exact_prior_corrected_geometry")
+
+
+def run_circuits(circuits,out,source_sha,source_status):
+    if not circuits:
+        out.parent.mkdir(parents=True,exist_ok=True)
+        out.write_text(json.dumps({"status":"no_valid_timing_candidates","source_sha256":source_sha,"source_status":source_status,"route_count":0,"accepted_count":0,"results":[]},indent=2)+"\n")
+        return []
     url=endpoint(os.environ.get("GRAPHHOPPER_URL",""))
     cid=os.getenv("CF_ACCESS_CLIENT_ID","");secret=os.getenv("CF_ACCESS_CLIENT_SECRET","")
     if bool(cid)!=bool(secret):
@@ -141,7 +149,7 @@ def run(shapes,out):
             break
     out.parent.mkdir(parents=True,exist_ok=True)
     out.write_text(json.dumps({"status":"estimated_driving_only_not_passenger_schedule",
-        "source_sha256":EXPECTED_SHA,"profile":profile,"route_count":len(results),
+        "source_sha256":source_sha,"source_status":source_status,"profile":profile,"route_count":len(results),
         "accepted_count":sum(r["accepted"] for r in results),"results":results},indent=2)+"\n")
     return results
 

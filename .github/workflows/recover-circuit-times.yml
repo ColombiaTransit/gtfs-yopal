@@ -1,0 +1,49 @@
+name: Recover Yopal circuits and estimate GraphHopper drive times
+on:
+  push:
+    branches:
+      - restore-circuits-graphhopper-20261210
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  recover-and-time:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GRAPHHOPPER_URL: ${{ vars.GRAPHHOPPER_URL }}
+      GRAPHHOPPER_PROFILE: ${{ vars.GRAPHHOPPER_PROFILE || 'bus' }}
+      API_OVERPASS: ${{ vars.API_OVERPASS }}
+      CF_ACCESS_CLIENT_ID: ${{ secrets.CF_ACCESS_CLIENT_ID }}
+      CF_ACCESS_CLIENT_SECRET: ${{ secrets.CF_ACCESS_CLIENT_SECRET }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt 'shapely>=2,<3' 'pyproj>=3.5,<4'
+      - run: python -m unittest discover -s tests -v
+      - name: Fetch pinned surviving December 9 baseline
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16307618877" --jq .digest)" = sha256:cf2d324002240ea5df6f5238ffc0c6d2dd753b94a0789128cd39649c4e3a2951
+          gh run download 48352987208 --repo "$GITHUB_REPOSITORY" --name yopal-geometry-candidates --dir baseline
+          echo "662b30a21f5ca6e4e15d7b78ef7925392c434968a773a40ee45647f5a221f3db  baseline/all-route-candidates.geojson" | sha256sum -c -
+      - name: Validate topology against current private OSM
+        run: |
+          echo "::add-mask::$API_OVERPASS"
+          echo "::add-mask::$GRAPHHOPPER_URL"
+          python scripts/fetch_osm.py
+          python scripts/recover_circuit_candidates.py --baseline baseline/all-route-candidates.geojson --baseline-report baseline/circuit-reconstruction-report.json --osm build/osm.json
+      - name: GraphHopper driving time research on recovered candidates
+        run: python scripts/time_recovered_circuits.py --shapes build/recovered/yopal-reconstructed-timing-circuits.geojson --recovery-report build/recovered/geometry-recovery-report.json --out build/recovered/graphhopper-drive-times.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: yopal-recovered-circuits-and-drive-times
+          path: build/recovered/
+          if-no-files-found: warn
+          retention-days: 30
