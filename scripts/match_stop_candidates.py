@@ -20,8 +20,8 @@ def project(p,a,b):
     return math.hypot(p[0]-a[0]-t*dx,p[1]-a[1]-t*dy),t
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--shapes',type=Path,required=True);p.add_argument('--osm',type=Path,required=True);p.add_argument('--locations',type=Path,default=ROOT/'research/historical-stops/yopal_deduplicated_locations.csv');p.add_argument('--raw',type=Path,default=ROOT/'research/historical-stops/yopal_historical_stop_candidates.csv');p.add_argument('--out',type=Path,required=True);a=p.parse_args()
-    for path,sha in ((a.shapes,SHAPE_SHA),(a.osm,OSM_SHA)):
+    p=argparse.ArgumentParser();p.add_argument('--shapes',type=Path,required=True);p.add_argument('--osm',type=Path,required=True);p.add_argument('--locations',type=Path,default=ROOT/'research/historical-stops/yopal_deduplicated_locations.csv');p.add_argument('--raw',type=Path,default=ROOT/'research/historical-stops/yopal_historical_stop_candidates.csv');p.add_argument('--out',type=Path,required=True);p.add_argument('--reference-sha',default=SHAPE_SHA);p.add_argument('--osm-sha',default=OSM_SHA);a=p.parse_args()
+    for path,sha in ((a.shapes,a.reference_sha),(a.osm,a.osm_sha)):
         if hashlib.sha256(path.read_bytes()).hexdigest()!=sha:raise SystemExit('Input snapshot mismatch: '+path.name)
     a.out.mkdir(parents=True,exist_ok=True)
     shape=json.loads(a.shapes.read_text());osm=json.loads(a.osm.read_text());obj={}
@@ -30,11 +30,19 @@ def main():
     nodes={i:(e['lon'],e['lat']) for (t,i),e in obj.items() if t=='node' and 'lon' in e}
     ways=defaultdict(set)
     for (t,i),e in obj.items():
-        if t=='way' and e['tags'].get('highway'):
+        if t=='way' and e.get('tags',{}).get('highway'):
             for n,m in zip(e.get('nodes',[]),e.get('nodes',[])[1:]):
                 if n in nodes and m in nodes:
                     ways[nodes[n],nodes[m]].add(str(i));ways[nodes[m],nodes[n]].add(str(i))
     catalog=[];members=set()
+    route_members=defaultdict(set)
+    for (typ,i),e in obj.items():
+        tags=e.get('tags',{})
+        ref=tags.get('ref','').strip().upper().removeprefix('R')
+        if typ=='relation' and tags.get('type')=='route' and tags.get('route')=='bus' and ref in {str(n) for n in range(1,15)}:
+            for m in e.get('members',[]):
+                if m.get('type')=='node' and m.get('role','').startswith(('stop','platform')):
+                    route_members[m['ref']].add(ref)
     for r in read(a.locations):
         ids=r['source_candidate_ids'].split(';');members.update(ids)
         catalog.append(dict(stop_candidate_id=r['location_candidate_id'],lat=float(r['latitude']),lon=float(r['longitude']),historical_routes=r['historical_route_ids'],source_ids=';'.join(ids),evidence='historical_map_2017',osm_way_id=r['osm_way_id'],name_hint=r.get('road_name',''),current_stop_verified='false'))
@@ -45,11 +53,11 @@ def main():
             catalog.append(dict(stop_candidate_id='OUTLIER-'+r['candidate_id'],lat=float(r['latitude']),lon=float(r['longitude']),historical_routes=r['route_id'],source_ids=r['candidate_id'],evidence='historical_outlier_review_only',osm_way_id='',name_hint=r['nearest_osm_road'],current_stop_verified='false'))
     excluded=[]
     for (t,i),e in obj.items():
-        tags=e['tags']
+        tags=e.get('tags',{})
         if t!='node' or not (tags.get('highway')=='bus_stop' or tags.get('public_transport') in ('platform','stop_position')):continue
         if tags.get('network','').lower()=='regional' or i==6966216387:
             excluded.append({'osm_id':i,'name':tags.get('name',''),'reason':'regional_or_intermunicipal_no_urban_route_evidence'});continue
-        catalog.append(dict(stop_candidate_id='OSM-'+str(i),lat=e['lat'],lon=e['lon'],historical_routes='',source_ids='OSM node '+str(i),evidence='osm_platform_unassigned',osm_way_id='',name_hint=tags.get('name',''),current_stop_verified='false'))
+        catalog.append(dict(stop_candidate_id='OSM-'+str(i),lat=e['lat'],lon=e['lon'],historical_routes='',source_ids='OSM node '+str(i),evidence='osm_platform_unassigned',osm_way_id='',name_hint=tags.get('name',''),current_stop_verified='false',osm_relation_routes=';'.join(sorted(route_members.get(i,set()),key=int))))
     geom={str(f['properties']['route_id']):[tuple(q) for q in f['geometry']['coordinates']] for f in shape['features']}
     assert set(geom)=={str(i) for i in range(1,15)}
     segments={};lengths={}
@@ -114,7 +122,7 @@ def main():
         summary.append({'route_id':rid,'length_m':round(lengths[rid],1),'nearby_locations':len({r['stop_candidate_id'] for r in rs}),'own_same_way':n['own_historical_same_way'],'own_preferred_road_hypotheses':n['own_historical_road_preferred_hypothesis'],'shared_edge_hypotheses':n['shared_directed_edge_hypothesis'],'selected_candidate_count':len(ps),'max_gap_m_including_endpoints':round(max(b-c for c,b in zip(positions,positions[1:])),1),'verified_operational_stops':0,'release_ready':'false'})
     assert len(catalog)==len({r['stop_candidate_id'] for r in catalog}) and len({(r['route_id'],r['stop_candidate_id']) for r in plan})==len(plan)
     fields=['route_id','stop_candidate_id','own_historical','evidence','classification','pass_count','distance_m','chainage_m','segment_index','segment_fraction','road_match','way_ids','projected_lon','projected_lat','current_stop_verified','include_in_gtfs']
-    write(a.out/'stop-catalog.csv',catalog,list(catalog[0]));write(a.out/'stop-passage-candidates.csv',results,fields);write(a.out/'stop-pattern-review.csv',plan,fields+['candidate_sequence']);write(a.out/'historical-unmatched.csv',outside,['route_id','stop_candidate_id','nearest_m','reason']);write(a.out/'osm-exclusions.csv',excluded,['osm_id','name','reason']);write(a.out/'stop-coverage.csv',summary,list(summary[0]))
+    write(a.out/'stop-catalog.csv',catalog,list(catalog[0])+['osm_relation_routes']);write(a.out/'stop-passage-candidates.csv',results,fields);write(a.out/'stop-pattern-review.csv',plan,fields+['candidate_sequence']);write(a.out/'historical-unmatched.csv',outside,['route_id','stop_candidate_id','nearest_m','reason']);write(a.out/'osm-exclusions.csv',excluded,['osm_id','name','reason']);write(a.out/'stop-coverage.csv',summary,list(summary[0]))
     close_pairs=[];by_id={c['stop_candidate_id']:c for c in catalog}
     for first,second in zip(plan,plan[1:]):
         if first['route_id']!=second['route_id']:continue
