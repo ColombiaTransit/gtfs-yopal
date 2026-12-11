@@ -3,6 +3,7 @@ on:
   push:
     branches:
       - provisional-stop-patterns-20261211
+      - priority-stop-gap-review-20261211
   workflow_dispatch:
 permissions:
   contents: read
@@ -37,6 +38,8 @@ jobs:
           python scripts/match_stop_candidates.py --shapes build/source/recovered-reference.geojson --reference-sha 1ed58b4e14d5b61c024f6d3fd4b6b4ca8e9793c0124b95ed0ff7bb558cb8355a --osm build/osm.json --osm-sha "$(sha256sum build/osm.json | cut -d' ' -f1)" --out build/editor
       - name: Build actual partial editor preview
         run: python scripts/build_editor_preview.py --folder build/editor --source build/source
+      - name: Export priority route stop evidence
+        run: python scripts/review_priority_stop_gaps.py --folder build/editor --source build/source --out build/editor/priority-review
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
