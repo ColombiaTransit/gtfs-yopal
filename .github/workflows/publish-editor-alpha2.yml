@@ -1,0 +1,83 @@
+name: Publish Yopal editor prerelease alpha.2
+on:
+  push:
+    branches: [publish-editor-v0.1.0-alpha.2]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ColombiaTransit/gtfs-yopal
+    steps:
+      - name: Retrieve exact validated artifacts
+        run: |
+          set -euo pipefail
+          test "$(gh run view 48761469348 --json conclusion --jq .conclusion)" = success
+          gh run download 48761469348 --name yopal-provisional-stop-editor-preview --dir build/editor
+          gh release download v0.1.0-alpha.1 --pattern yopal-research.zip --dir build/source
+          echo "a887406881cf1df413c63e4aa44fda7ed24805ac6b0734f84b8f0236c10cae05  build/source/yopal-research.zip" | sha256sum -c -
+          mkdir -p dist
+          unzip -p build/source/yopal-research.zip recovered-reference.geojson > dist/yopal-reference-circuits.geojson
+          echo "1ed58b4e14d5b61c024f6d3fd4b6b4ca8e9793c0124b95ed0ff7bb558cb8355a  dist/yopal-reference-circuits.geojson" | sha256sum -c -
+      - name: Verify validation and package editor data
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import csv,io,json,zipfile,shutil
+          from pathlib import Path
+          p=Path('build/editor')
+          d=Path('dist')
+          r=json.loads((p/'editor-preview-report.json').read_text())
+          assert r['not_public_traveler_feed'] is True
+          assert r['routes_included']==10 and r['stops']==45 and r['verified_operational_stops']==0
+          assert set(r['routes_excluded'])=={'1','9','11','12'}
+          v=json.loads((p/'validation/report.json').read_text())
+          assert not any(n['totalNotices'] for n in v['notices'] if n['severity']=='ERROR')
+          feed=p/'gtfs-yopal-editor-preview.zip'
+          with zipfile.ZipFile(feed) as z:
+              assert z.testzip() is None
+              for name,num in [('routes.txt',10),('stops.txt',45),('trips.txt',30),('frequencies.txt',30)]:
+                  assert len(list(csv.DictReader(io.StringIO(z.read(name).decode('utf-8-sig')))))==num
+          assert len(json.loads((d/'yopal-reference-circuits.geojson').read_text())['features'])==14
+          shutil.copyfile(feed,d/feed.name)
+          shutil.copyfile(p/'editor-preview-report.json',d/'editor-preview-report.json')
+          shutil.copyfile(p/'validation/report.json',d/'validator-report.json')
+          required=[p/'priority-review'/n for n in ['priority-route-review.geojson','priority-route-coverage.csv','priority-route-gaps.csv','priority-route-candidates.csv']]
+          assert all(f.is_file() for f in required)
+          with zipfile.ZipFile(d/'yopal-editor-review.zip','w',zipfile.ZIP_DEFLATED) as z:
+              for f in sorted(p.rglob('*')):
+                  if f.is_file() and f!=feed:
+                      z.write(f,f.relative_to(p))
+          print('Validated editor release: 10 routes, 45 stops, zero validator errors; 14 reference circuits.')
+          PY
+          (cd dist && sha256sum * > SHA256SUMS.txt)
+      - name: Publish explicitly non-operational prerelease
+        run: |
+          set -euo pipefail
+          cat > /tmp/notes.md <<'EOF'
+          **Partial GTFS editor preview — NOT a public passenger feed.**
+
+          For import into GTFS editors (including Datatools) and manual QA.
+          - 10 partial routes, 45 provisional stop locations, 78 stop visits and 30 frequency rows.
+          - R1, R9, R11 and R12 excluded from the GTFS: insufficient stop evidence.
+          - 14 full recovered reference circuits provided separately; GTFS shapes are clipped to supported stop spans.
+          - 42 legal service windows in the alpha.1 research archive; official maximum headways are modeled as nominal intervals.
+          - R3 and R13 use illustrative 22 km/h effective-speed scenarios. Current operation and all boarding locations remain unverified.
+          - Sunday service on Colombian holidays assumed. Preview calendar: 2026-12-11 to 2027-03-10. No unverified 2027 fare.
+          - Validator: zero errors, one missing feed contact warning. Syntax validation does not establish operational accuracy.
+          - No Flex or continuous boarding assumption. Do not register this feed in a public journey planner or public feed catalogue.
+
+          Assets: GTFS ZIP for editor import, validator and preview JSON reports, full reference GeoJSON, review archive including targeted stop evidence/gaps, SHA-256 manifest.
+
+          Validated build: https://github.com/ColombiaTransit/gtfs-yopal/actions/runs/48761469348
+          Research baseline: https://github.com/ColombiaTransit/gtfs-yopal/releases/tag/v0.1.0-alpha.1
+
+          Geometry © OpenStreetMap contributors, ODbL: https://www.openstreetmap.org/copyright.
+          EOF
+          gh release create v0.1.0-alpha.2 dist/* --target ac357436dd71bdd2253b3b5624f7aa6b48a50539 --title "Yopal GTFS editor preview v0.1.0-alpha.2" --notes-file /tmp/notes.md --prerelease --draft
+          gh release edit v0.1.0-alpha.2 --draft=false --prerelease
+          gh release view v0.1.0-alpha.2 --json url,isPrerelease,isDraft,assets
