@@ -1,0 +1,26 @@
+name: Reassess Yopal stop patterns
+on:
+  push:
+    branches: [stop-pattern-reassessment]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reassess:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install 'shapely>=2,<3'
+      - run: |
+          gh release download v0.1.0-alpha.1 --repo ColombiaTransit/gtfs-yopal --pattern 'yopal-research.zip*'
+          sha256sum -c yopal-research.zip.sha256
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - run: python scripts/reassess_stop_patterns.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stop-reassessment
+          path: build/stop-reassessment/
