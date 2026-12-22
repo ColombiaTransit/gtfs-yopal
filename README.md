@@ -1,23 +1,33 @@
-# Yopal urban bus GTFS
+# GTFS Yopal
 
-Static GTFS research and preparation for urban bus services in Yopal, Casanare, Colombia.
+GTFS feed for the city buses of Yopal, Casanare, Colombia.
 
-**Status (2026-11-26): legal research closed for the initial generator.** Technical generator and geometry workflow added; reviewed input patterns and public feed not yet available.
+**Download:** https://github.com/ColombiaTransit/gtfs-yopal/releases/latest/download/gtfs-yopal.zip
 
-- [Research closure and generator handover](research/research-closure.md)
-- [Legal route baseline](research/legal-route-baseline.csv)
-- [Official service windows](research/decreto_090_2019_service_windows.csv)
-- [Official route assignments](research/decreto_090_2019_routes.csv)
-- [Legal chronology](research/legal-act-chronology.csv)
-- [Source register](research/sources.md)
-- [Route 8 observed journey times](research/route8-observed-travel-times.csv)
-- [Shape validation](research/shape-validation/README.md)
-- [Historical stop research](research/historical-stops/stop-research-closure.md)
+This feed is unofficial. It has the seven routes that run in December 2026: 2, 3, 6, 8, 9, 10 and 13. All stops and passing times are estimates. The [release notes](https://github.com/ColombiaTransit/gtfs-yopal/releases/latest) list all assumptions.
 
-Decreto 090/2019 is the latest verified route-specific framework: 14 route candidates and 42 authorized day-type windows. Decreto 030/2026 establishes COP 2700 and explicitly references 090. The complete published Normatividad index was collected (4574 records); 18 shortlisted acts and 21 PDFs retrieved, with no later permanent numbered-route amendment or withdrawal identified in reviewed sources. Metadata screening is not exhaustive legal verification. No further general archive crawl is planned.
+## Building and releasing
 
-Route selection follows applicable acts chronologically; the independent ColMind enabled flag is not a legal decision. The eight reported enabled routes and nine reported operating routes remain distinct from the 14-route legal baseline. No current operation is asserted for every authorized route. Official headways are maximum intervals, not exact observed timetables. Source reuse rights, current stop locations and boarding policy, independent shape construction, and actual service evidence remain release considerations. Do not publish an unverified traveler feed. See the handover for decisions and remaining engineering work.
+```sh
+pip install 'holidays>=0.60,<1'
+python scripts/build_gtfs.py
+```
 
-## Technical build
+This writes `build/gtfs-yopal.zip` from the tables in `data/`. The calendar covers three months from the build date; use `--start` for another date. [PROVENANCE.md](data/PROVENANCE.md) describes every table and how it was made.
 
-See [technical realization](research/technical-realization.md) and [official waypoint candidates](data/official-waypoint-candidates.csv). GitHub Actions builds a partial schedule plan, validates an isolated synthetic fixture, and retrieves independent OSM geometry candidates using private Overpass. It does not publish a traveler feed.
+*Build and validate GTFS* does the same with tests and the MobilityData validator. *Release GTFS* publishes the feed when the data or scripts change on `main`, and every month to extend the calendar. The download address stays the same.
+
+## Research
+
+- [Decreto 090 of 2019](research/decreto_090_2019_review.md), with its [routes](research/decreto_090_2019_routes.csv), [streets](research/decreto_090_2019_itineraries.csv) and [authorised hours](research/decreto_090_2019_service_windows.csv)
+- [Hours and headways in December 2026](research/service-2026-12.csv)
+- [Search for later decisions](research/post-2019-amendments-review.md) and [their order in time](research/legal-act-chronology.csv)
+- [Operators](research/operator-research.md) and [sources](research/sources.md)
+
+The notes mention scripts and data that are no longer in the repository. They are in the history, up to commit `4233e3a`. The notes of November 2026 count eight active routes, because route 7 still ran.
+
+## Next steps
+
+- Check regularly which routes run. The number is falling.
+- Find an official list of stops.
+- Ask the companies for trip times other than route 8.
