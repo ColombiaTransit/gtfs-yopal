@@ -1,91 +1,90 @@
 pattern_id,route_id,direction_id,stop_sequence,stop_id,shape_dist_traveled,run_seconds,headsign
 2,2,0,1,e-la-bendicion-1,0.0,0,Nuevo Hospital
-2,2,0,2,e-via-rural-1,300.0,75,Nuevo Hospital
-2,2,0,3,e-cerca-de-carrera-7-oeste-1,599.9,150,Nuevo Hospital
-2,2,0,4,e-cerca-de-carrera-7-oeste-2,899.9,225,Nuevo Hospital
-2,2,0,5,e-cerca-de-carrera-7-oeste-3,1199.8,300,Nuevo Hospital
+2,2,0,2,e-via-rural-1,299.1,75,Nuevo Hospital
+2,2,0,3,e-cerca-de-carrera-7-oeste-1,598.1,150,Nuevo Hospital
+2,2,0,4,e-cerca-de-carrera-7-oeste-2,897.2,225,Nuevo Hospital
+2,2,0,5,e-cerca-de-carrera-7-oeste-3,1196.3,300,Nuevo Hospital
 2,2,0,6,e-calle-67-con-carrera-7-oeste-1,1602.7,401,Nuevo Hospital
-2,2,0,7,e-cerca-de-calle-55a-1,1899.9,476,Nuevo Hospital
+2,2,0,7,e-cerca-de-calle-55a-1,1898.9,475,Nuevo Hospital
 2,2,0,8,e-carrera-4-oeste-con-calle-62a-1,2246.7,563,Nuevo Hospital
-2,2,0,9,e-calle-60-con-carrera-3a-oeste-1,2498.0,625,Nuevo Hospital
-2,2,0,10,e-carrera-4-oeste-con-calle-57-1,2768.1,693,Nuevo Hospital
-2,2,0,11,e-cerca-de-calle-56a-1,3066.0,768,Nuevo Hospital
-2,2,0,12,e-cerca-de-carrera-1-1,3363.8,838,Nuevo Hospital
-2,2,0,13,e-carrera-1-cerca-de-calle-58b-2,3820.6,905,Nuevo Hospital
-2,2,0,14,e-carrera-1-cerca-de-carrera-1a-oeste-2,4300.4,976,Nuevo Hospital
-2,2,0,15,e-cerca-de-carrera-1-3,4693.9,1065,Nuevo Hospital
-2,2,0,16,e-cerca-de-calle-40-1,4997.9,1141,Nuevo Hospital
-2,2,0,17,e-cerca-de-calle-40-2,5302.0,1217,Nuevo Hospital
-2,2,0,18,e-calle-40-con-carrera-8-3,5548.3,1279,Nuevo Hospital
-2,2,0,19,e-calle-40-cerca-de-carrera-5-3,5848.3,1354,Nuevo Hospital
-2,2,0,20,e-calle-40-con-carrera-5-2,6127.6,1424,Nuevo Hospital
-2,2,0,21,e-calle-40-con-carrera-7-1,6352.7,1480,Nuevo Hospital
-2,2,0,22,e-calle-40-con-carrera-9-1,6564.8,1533,Nuevo Hospital
-2,2,0,23,e-calle-40-con-carrera-12-1,6875.4,1611,Nuevo Hospital
-2,2,0,24,e-calle-40-con-carrera-14a-1,7138.6,1677,Nuevo Hospital
-2,2,0,25,e-calle-40-con-carrera-16-1,7441.9,1753,Nuevo Hospital
-2,2,0,26,e-transversal-15-con-calle-37-1,7797.7,1842,Nuevo Hospital
-2,2,0,27,e-calle-36-con-carrera-16e-1,8088.6,1915,Nuevo Hospital
-2,2,0,28,e-calle-36-con-carrera-19-1,8418.7,1998,Nuevo Hospital
-2,2,0,29,e-carrera-20-con-calle-34-1,8733.3,2076,Nuevo Hospital
-2,2,0,30,e-carrera-20-con-calle-31-1,9032.3,2151,Nuevo Hospital
-2,2,0,31,e-carrera-20-con-calle-28-1,9332.8,2227,Nuevo Hospital
-2,2,0,32,e-carrera-20-con-calle-25-1,9636.9,2303,Nuevo Hospital
-2,2,0,33,e-carrera-20-con-calle-22-1,9931.0,2376,Nuevo Hospital
-2,2,0,34,e-carrera-20-con-calle-19-1,10230.5,2451,Nuevo Hospital
-2,2,0,35,e-carrera-20-con-calle-16-1,10533.6,2527,Nuevo Hospital
-2,2,0,36,e-carrera-20-con-calle-13-1,10827.8,2601,Nuevo Hospital
-2,2,0,37,e-carrera-20-con-calle-10-1,11121.7,2675,Nuevo Hospital
-2,2,0,38,e-calle-9-con-carrera-18a-1,11413.6,2748,Nuevo Hospital
-2,2,0,39,e-marginal-de-la-selva-con-calle-10-1,11675.4,2813,Nuevo Hospital
-2,2,0,40,e-marginal-de-la-selva-con-via-a-la-virgen-1,11936.2,2878,Nuevo Hospital
-2,2,0,41,e-cerca-de-via-de-acceso-hospital-1,12267.3,2961,Nuevo Hospital
-2,2,0,42,i-nuevo-hospital-1,12598.4,3044,La Bendición
-2,2,0,43,e-via-a-la-virgen-cerca-de-via-de-acceso-hospital-1,12880.8,3115,La Bendición
-2,2,0,44,e-via-a-la-virgen-con-marginal-de-la-selva-1,13252.1,3208,La Bendición
-2,2,0,45,osm-6966216387,13728.2,3327,La Bendición
-2,2,0,46,e-carrera-19-con-calle-9-1,14033.4,3404,La Bendición
-2,2,0,47,e-carrera-19-con-calle-12-1,14361.3,3486,La Bendición
-2,2,0,48,e-carrera-19-con-calle-15-1,14649.9,3558,La Bendición
-2,2,0,49,e-carrera-19-con-calle-18-1,14953.0,3634,La Bendición
-2,2,0,50,e-carrera-19-con-calle-21-1,15252.0,3709,La Bendición
-2,2,0,51,e-carrera-19-con-calle-24-1,15558.9,3786,La Bendición
-2,2,0,52,e-calle-26-con-carrera-18-1,15847.0,3858,La Bendición
-2,2,0,53,e-carrera-18-con-calle-29-1,16161.4,3936,La Bendición
-2,2,0,54,e-carrera-18-con-calle-32-1,16460.5,4011,La Bendición
-2,2,0,55,e-carrera-18-con-calle-35-1,16756.6,4085,La Bendición
-2,2,0,56,e-calle-35-con-carrera-15-1,17085.2,4168,La Bendición
-2,2,0,57,e-transversal-15-con-calle-37-2,17380.3,4242,La Bendición
-2,2,0,58,e-transversal-15-con-calle-39a-1,17670.4,4314,La Bendición
-2,2,0,59,e-calle-40-con-carrera-15b-1,17983.8,4393,La Bendición
-2,2,0,60,e-calle-40-con-carrera-14-1,18236.8,4456,La Bendición
-2,2,0,61,e-calle-40-con-carrera-11-1,18541.7,4532,La Bendición
-2,2,0,62,e-calle-40-con-transversal-6-1,18838.1,4607,La Bendición
-2,2,0,63,e-calle-40-con-carrera-5-1,19135.9,4681,La Bendición
-2,2,0,64,e-calle-40-cerca-de-carrera-5-2,19442.0,4758,La Bendición
-2,2,0,65,e-calle-40-con-carrera-8-2,19872.1,4866,La Bendición
-2,2,0,66,e-cerca-de-calle-40-3,20171.9,4941,La Bendición
-2,2,0,67,e-cerca-de-calle-40-4,20471.8,5016,La Bendición
-2,2,0,68,e-cerca-de-carrera-1-4,20771.6,5091,La Bendición
-2,2,0,69,e-carrera-1-cerca-de-carrera-1a-oeste-1,21071.5,5160,La Bendición
-2,2,0,70,e-carrera-1-cerca-de-calle-58b-2,21551.3,5230,La Bendición
-2,2,0,71,e-carrera-1-cerca-de-carrera-1a-oeste-2,22031.0,5301,La Bendición
-2,2,0,72,e-cerca-de-carrera-1-5,22510.8,5372,La Bendición
-2,2,0,73,e-cerca-de-calle-56a-2,22816.1,5444,La Bendición
-2,2,0,74,e-carrera-4-oeste-con-calle-57a-1,23113.2,5518,La Bendición
-2,2,0,75,e-carrera-4-oeste-con-calle-60a-1,23412.4,5593,La Bendición
-2,2,0,76,e-carrera-4-oeste-con-calle-64-1,23620.2,5645,La Bendición
-2,2,0,77,e-cerca-de-calle-55a-2,23941.5,5726,La Bendición
-2,2,0,78,e-carrera-7-oeste-con-calle-66-1,24155.2,5779,La Bendición
-2,2,0,79,e-cerca-de-calle-67-1,24406.5,5842,La Bendición
-2,2,0,80,e-cerca-de-carrera-7-oeste-7,24699.1,5915,La Bendición
-2,2,0,81,e-cerca-de-carrera-7-oeste-8,24991.6,5989,La Bendición
-2,2,0,82,e-cerca-de-carrera-7-oeste-9,25284.1,6062,La Bendición
-2,2,0,83,e-via-rural-2,25542.6,6127,La Bendición
-2,2,0,84,e-la-bendicion-1,25869.2,6209,La Bendición
+2,2,0,9,e-carrera-3a-oeste-con-calle-59-1,2595.8,650,Nuevo Hospital
+2,2,0,10,e-calle-57-con-carrera-3-oeste-1,2859.3,716,Nuevo Hospital
+2,2,0,11,e-cerca-de-carrera-3-oeste-1,3162.5,792,Nuevo Hospital
+2,2,0,12,e-cerca-de-carrera-1-1,3465.6,853,Nuevo Hospital
+2,2,0,13,e-carrera-1-cerca-de-calle-58b-1,3820.6,905,Nuevo Hospital
+2,2,0,14,e-carrera-1-cerca-de-carrera-1a-oeste-3,4300.4,976,Nuevo Hospital
+2,2,0,15,e-cerca-de-carrera-1-3,4775.7,1085,Nuevo Hospital
+2,2,0,16,e-cerca-de-calle-40-1,5075.1,1160,Nuevo Hospital
+2,2,0,17,e-calle-40-con-carrera-8-1,5374.5,1235,Nuevo Hospital
+2,2,0,18,e-calle-40-cerca-de-carrera-8-1,5674.0,1310,Nuevo Hospital
+2,2,0,19,e-calle-40-con-carrera-5-1,5973.4,1385,Nuevo Hospital
+2,2,0,20,e-calle-40-con-carrera-6-1,6238.2,1452,Nuevo Hospital
+2,2,0,21,e-calle-40-con-carrera-9-1,6564.8,1533,Nuevo Hospital
+2,2,0,22,e-calle-40-con-carrera-12-1,6875.4,1611,Nuevo Hospital
+2,2,0,23,e-calle-40-con-carrera-14a-1,7138.6,1677,Nuevo Hospital
+2,2,0,24,e-calle-40-con-carrera-16-1,7439.8,1753,Nuevo Hospital
+2,2,0,25,e-transversal-15-con-calle-37-1,7797.7,1842,Nuevo Hospital
+2,2,0,26,e-calle-36-con-carrera-16e-1,8088.6,1915,Nuevo Hospital
+2,2,0,27,e-calle-36-con-carrera-18-1,8319.5,1973,Nuevo Hospital
+2,2,0,28,e-carrera-18-con-calle-33-1,8621.0,2048,Nuevo Hospital
+2,2,0,29,e-carrera-18-con-calle-30-1,8920.1,2123,Nuevo Hospital
+2,2,0,30,e-carrera-18-con-calle-27-1,9217.1,2198,Nuevo Hospital
+2,2,0,31,e-transversal-19-con-calle-24-1,9527.6,2275,Nuevo Hospital
+2,2,0,32,e-carrera-20-con-calle-23-1,9797.0,2343,Nuevo Hospital
+2,2,0,33,e-carrera-20-con-calle-20-1,10094.1,2417,Nuevo Hospital
+2,2,0,34,e-carrera-20-con-calle-17-1,10394.6,2492,Nuevo Hospital
+2,2,0,35,e-carrera-20-con-calle-14-1,10690.3,2566,Nuevo Hospital
+2,2,0,36,e-carrera-20-con-calle-11-1,10991.2,2642,Nuevo Hospital
+2,2,0,37,e-carrera-20-con-calle-9-1,11209.5,2696,Nuevo Hospital
+2,2,0,38,e-calle-9-con-marginal-de-la-selva-1,11474.4,2763,Nuevo Hospital
+2,2,0,39,e-marginal-de-la-selva-con-via-a-la-virgen-1,11898.7,2869,Nuevo Hospital
+2,2,0,40,e-cerca-de-via-de-acceso-hospital-1,12229.8,2952,Nuevo Hospital
+2,2,0,41,i-nuevo-hospital-1,12560.9,3035,La Bendición
+2,2,0,42,e-via-a-la-virgen-cerca-de-via-de-acceso-hospital-1,12843.4,3106,La Bendición
+2,2,0,43,e-via-a-la-virgen-con-marginal-de-la-selva-1,13214.6,3199,La Bendición
+2,2,0,44,osm-6966216387,13690.8,3318,La Bendición
+2,2,0,45,e-carrera-19-con-calle-9-1,13996.0,3394,La Bendición
+2,2,0,46,e-carrera-19-con-calle-12-1,14323.8,3476,La Bendición
+2,2,0,47,e-carrera-19-con-calle-15-1,14612.5,3549,La Bendición
+2,2,0,48,e-carrera-19-con-calle-18-1,14915.5,3624,La Bendición
+2,2,0,49,e-carrera-19-con-calle-21-1,15214.6,3699,La Bendición
+2,2,0,50,e-carrera-19-con-calle-24-1,15521.4,3776,La Bendición
+2,2,0,51,e-calle-26-con-carrera-18-1,15809.6,3848,La Bendición
+2,2,0,52,e-carrera-18-con-calle-29-1,16124.0,3927,La Bendición
+2,2,0,53,e-carrera-18-con-calle-32-1,16423.0,4002,La Bendición
+2,2,0,54,e-carrera-18-con-calle-35-1,16719.2,4076,La Bendición
+2,2,0,55,e-calle-35-con-carrera-15-1,17047.8,4158,La Bendición
+2,2,0,56,e-transversal-15-con-calle-37-2,17342.9,4232,La Bendición
+2,2,0,57,e-transversal-15-con-calle-39a-1,17632.9,4305,La Bendición
+2,2,0,58,e-calle-40-con-carrera-15b-1,17946.4,4383,La Bendición
+2,2,0,59,e-calle-40-con-carrera-14-1,18199.3,4447,La Bendición
+2,2,0,60,e-calle-40-con-carrera-11-1,18504.2,4523,La Bendición
+2,2,0,61,e-calle-40-con-transversal-6-1,18800.6,4597,La Bendición
+2,2,0,62,e-calle-40-con-carrera-5-2,19098.4,4672,La Bendición
+2,2,0,63,e-calle-40-cerca-de-carrera-5-1,19404.5,4748,La Bendición
+2,2,0,64,e-calle-40-con-carrera-8-2,19834.6,4856,La Bendición
+2,2,0,65,e-cerca-de-calle-40-2,20134.5,4931,La Bendición
+2,2,0,66,e-cerca-de-calle-40-3,20434.3,5006,La Bendición
+2,2,0,67,e-cerca-de-carrera-1-4,20734.2,5081,La Bendición
+2,2,0,68,e-carrera-1-cerca-de-carrera-1a-oeste-2,21034.0,5151,La Bendición
+2,2,0,69,e-carrera-1-cerca-de-calle-58b-1,21513.8,5222,La Bendición
+2,2,0,70,e-carrera-1-cerca-de-carrera-1a-oeste-3,21993.6,5292,La Bendición
+2,2,0,71,e-cerca-de-carrera-1-5,22473.3,5363,La Bendición
+2,2,0,72,e-cerca-de-calle-56a-1,22778.6,5436,La Bendición
+2,2,0,73,e-carrera-4-oeste-con-calle-57a-1,23075.8,5510,La Bendición
+2,2,0,74,e-carrera-4-oeste-con-calle-60a-1,23374.9,5585,La Bendición
+2,2,0,75,e-carrera-4-oeste-con-calle-64-1,23582.7,5637,La Bendición
+2,2,0,76,e-cerca-de-calle-55a-2,23904.0,5717,La Bendición
+2,2,0,77,e-carrera-7-oeste-con-calle-66-1,24117.7,5771,La Bendición
+2,2,0,78,e-cerca-de-calle-67-1,24369.1,5834,La Bendición
+2,2,0,79,e-cerca-de-carrera-7-oeste-7,24661.6,5907,La Bendición
+2,2,0,80,e-cerca-de-carrera-7-oeste-8,24954.1,5980,La Bendición
+2,2,0,81,e-cerca-de-carrera-7-oeste-9,25246.7,6054,La Bendición
+2,2,0,82,e-via-rural-2,25505.2,6118,La Bendición
+2,2,0,83,e-la-bendicion-1,25831.7,6200,La Bendición
 3,3,0,1,e-llano-lindo-1,0.0,0,Centro
 3,3,0,2,e-carrera-7-oeste-con-calle-67-2,428.7,113,Centro
-3,3,0,3,e-cerca-de-calle-55a-1,725.9,191,Centro
+3,3,0,3,e-cerca-de-calle-55a-1,724.9,190,Centro
 3,3,0,4,e-carrera-7a-oeste-con-calle-60-1,1163.9,306,Centro
 3,3,0,5,e-calle-60-con-carrera-4a-oeste-1,1464.1,385,Centro
 3,3,0,6,e-calle-60-con-carrera-1c-oeste-1,1711.0,449,Centro
@@ -99,7 +98,7 @@ pattern_id,route_id,direction_id,stop_sequence,stop_id,shape_dist_traveled,run_s
 3,3,0,14,e-carrera-7-con-calle-46-1,5323.4,1064,Centro
 3,3,0,15,e-carrera-7-con-calle-43-1,5624.6,1143,Centro
 3,3,0,16,e-carrera-7-con-calle-40-1,5932.3,1224,Centro
-3,3,0,17,e-calle-40-con-carrera-5-1,6152.3,1282,Centro
+3,3,0,17,e-calle-40-con-carrera-5-2,6152.3,1282,Centro
 3,3,0,18,e-carrera-5-con-calle-36-1,6461.0,1363,Centro
 3,3,0,19,e-carrera-5-con-calle-30-1,6902.8,1479,Centro
 3,3,0,20,e-carrera-5-con-calle-28-1,7145.1,1542,Centro
@@ -180,9 +179,9 @@ pattern_id,route_id,direction_id,stop_sequence,stop_id,shape_dist_traveled,run_s
 6,6,0,16,e-calle-24-con-carrera-14-1,4379.5,1051,Centro
 6,6,0,17,e-calle-24-con-carrera-16-1,4588.9,1102,Centro
 6,6,0,18,e-calle-24-con-carrera-19-1,4903.0,1177,Centro
-6,6,0,19,e-carrera-20-con-calle-22-1,5221.6,1254,Centro
-6,6,0,20,e-carrera-20-con-calle-19-1,5521.1,1325,Centro
-6,6,0,21,e-carrera-20-con-calle-16-1,5824.2,1398,Centro
+6,6,0,19,e-carrera-20-con-calle-23-1,5125.0,1230,Centro
+6,6,0,20,e-carrera-20-con-calle-20-1,5422.1,1302,Centro
+6,6,0,21,e-carrera-20-con-calle-17-1,5722.6,1374,Centro
 6,6,0,22,e-calle-15-con-carrera-22-1,6176.7,1483,Centro
 6,6,0,23,e-carrera-22-con-calle-12-1,6479.6,1556,Centro
 6,6,0,24,e-carrera-24-con-calle-11-1,6811.4,1635,Centro
@@ -265,10 +264,10 @@ pattern_id,route_id,direction_id,stop_sequence,stop_id,shape_dist_traveled,run_s
 8,8,0,53,e-carrera-45-con-calle-33-1,15951.1,4005,Villa Lucía
 8,8,0,54,e-villa-lucia-1,16252.0,4080,Villa Lucía
 9,9,0,1,e-el-silencio-1,0.0,0,Nuevo Hospital
-9,9,0,2,e-cerca-de-calle-40-5,300.0,72,Nuevo Hospital
+9,9,0,2,e-cerca-de-calle-40-4,300.0,72,Nuevo Hospital
 9,9,0,3,e-calle-40-con-carrera-8-3,600.0,144,Nuevo Hospital
-9,9,0,4,e-calle-40-cerca-de-carrera-5-3,900.0,216,Nuevo Hospital
-9,9,0,5,e-calle-40-con-carrera-5-2,1179.3,283,Nuevo Hospital
+9,9,0,4,e-calle-40-cerca-de-carrera-5-2,900.0,216,Nuevo Hospital
+9,9,0,5,e-calle-40-con-carrera-5-3,1179.3,283,Nuevo Hospital
 9,9,0,6,e-calle-40-con-carrera-7-1,1404.4,337,Nuevo Hospital
 9,9,0,7,e-carrera-7-con-calle-43-2,1712.1,411,Nuevo Hospital
 9,9,0,8,e-carrera-7-con-calle-46-2,2013.2,483,Nuevo Hospital
@@ -330,10 +329,10 @@ pattern_id,route_id,direction_id,stop_sequence,stop_id,shape_dist_traveled,run_s
 9,9,0,64,e-calle-46-con-carrera-7-1,19168.4,4601,El Silencio
 9,9,0,65,e-carrera-7-con-calle-43-1,19469.6,4673,El Silencio
 9,9,0,66,e-carrera-7-con-calle-40-1,19777.3,4747,El Silencio
-9,9,0,67,e-calle-40-con-carrera-5-1,19997.3,4800,El Silencio
-9,9,0,68,e-calle-40-cerca-de-carrera-5-2,20303.4,4873,El Silencio
+9,9,0,67,e-calle-40-con-carrera-5-2,19997.3,4800,El Silencio
+9,9,0,68,e-calle-40-cerca-de-carrera-5-1,20303.4,4873,El Silencio
 9,9,0,69,e-calle-40-con-carrera-8-2,20733.5,4977,El Silencio
-9,9,0,70,e-cerca-de-calle-40-6,21027.7,5047,El Silencio
+9,9,0,70,e-cerca-de-calle-40-5,21027.7,5047,El Silencio
 9,9,0,71,e-el-silencio-1,21322.0,5117,El Silencio
 10,10,0,1,e-villa-david-1,0.0,0,Centro
 10,10,0,2,e-calle-52-con-carrera-31-1,312.7,54,Centro
@@ -351,48 +350,49 @@ pattern_id,route_id,direction_id,stop_sequence,stop_id,shape_dist_traveled,run_s
 10,10,0,14,e-carrera-20-con-calle-33-1,5105.3,1107,Centro
 10,10,0,15,e-carrera-20-con-calle-30-1,5407.4,1189,Centro
 10,10,0,16,e-carrera-20-con-calle-27-1,5703.5,1270,Centro
-10,10,0,17,e-carrera-20-con-calle-25-1,5917.0,1329,Centro
+10,10,0,17,e-carrera-20-con-calle-24-1,6007.0,1353,Centro
 10,10,0,18,e-carrera-20-con-calle-22-1,6211.1,1409,Centro
-10,10,0,19,e-carrera-20-con-calle-19-1,6510.6,1491,Centro
-10,10,0,20,e-carrera-20-con-calle-16-1,6813.7,1574,Centro
-10,10,0,21,e-carrera-20-con-calle-13-1,7107.9,1654,Centro
-10,10,0,22,e-calle-12-con-carrera-22a-1,7511.2,1765,Centro
-10,10,0,23,e-calle-12-con-carrera-25-1,7797.1,1843,Centro
-10,10,0,24,e-carrera-27-con-calle-13-1,8078.8,1920,Centro
-10,10,0,25,e-carrera-29-con-transversal-30-1,8357.2,1996,Centro
-10,10,0,26,e-carrera-29-con-calle-11-1,8613.9,2066,Centro
-10,10,0,27,e-diagonal-9-con-calle-10-1,8909.8,2147,Centro
-10,10,0,28,e-calle-9-con-carrera-23-1,9264.7,2244,Centro
-10,10,0,29,e-calle-9-con-carrera-21-1,9520.3,2314,Centro
-10,10,0,30,e-carrera-19-con-calle-9a-1,9776.8,2384,Villa David
-10,10,0,31,e-carrera-19-con-calle-12-1,10036.9,2455,Villa David
-10,10,0,32,e-carrera-19-con-calle-15-1,10325.6,2534,Villa David
-10,10,0,33,e-carrera-19-con-calle-18-1,10629.3,2617,Villa David
-10,10,0,34,e-carrera-19-con-calle-21-1,10928.0,2699,Villa David
-10,10,0,35,e-carrera-19-con-calle-24-1,11234.7,2783,Villa David
-10,10,0,36,e-carrera-19-con-calle-28-1,11628.5,2890,Villa David
-10,10,0,37,e-carrera-19-con-calle-31-1,11930.1,2973,Villa David
-10,10,0,38,e-carrera-19-con-calle-34-1,12229.2,3055,Villa David
-10,10,0,39,e-carrera-19-con-calle-37-1,12533.6,3138,Villa David
-10,10,0,40,e-carrera-19-con-calle-39a-1,12829.6,3219,Villa David
-10,10,0,41,e-calle-40-con-carrera-20-1,13071.7,3285,Villa David
-10,10,0,42,e-calle-40-con-carrera-23-2,13441.3,3386,Villa David
-10,10,0,43,e-calle-40-con-transversal-24c-2,13812.4,3488,Villa David
-10,10,0,44,e-calle-40-con-carrera-29-1,14223.5,3600,Villa David
-10,10,0,45,e-calle-40-con-carrera-30-2,14538.1,3664,Villa David
-10,10,0,46,e-calle-40-con-carrera-40-1,15010.1,3751,Villa David
-10,10,0,47,e-carrera-40-con-calle-40-2,15305.1,3832,Villa David
-10,10,0,48,e-carrera-40-cerca-de-calle-52-2,15821.3,3916,Villa David
-10,10,0,49,e-calle-52-con-carrera-40-2,16337.5,3999,Villa David
-10,10,0,50,e-calle-52-con-carrera-31-2,17027.3,4110,Villa David
-10,10,0,51,e-villa-david-1,17370.0,4169,Villa David
+10,10,0,19,e-carrera-20-con-calle-20-1,6411.6,1464,Centro
+10,10,0,20,e-carrera-20-con-calle-17-1,6712.2,1546,Centro
+10,10,0,21,e-carrera-20-con-calle-14-1,7007.8,1627,Centro
+10,10,0,22,e-calle-12-con-carrera-21-1,7309.0,1709,Centro
+10,10,0,23,e-calle-12-con-carrera-22a-1,7511.2,1765,Centro
+10,10,0,24,e-calle-12-con-carrera-25-1,7797.1,1843,Centro
+10,10,0,25,e-carrera-27-con-calle-13-1,8078.8,1920,Centro
+10,10,0,26,e-carrera-29-con-transversal-30-1,8357.2,1996,Centro
+10,10,0,27,e-carrera-29-con-calle-11-1,8613.9,2066,Centro
+10,10,0,28,e-diagonal-9-con-calle-10-1,8909.8,2147,Centro
+10,10,0,29,e-calle-9-con-carrera-23-1,9264.7,2244,Centro
+10,10,0,30,e-calle-9-con-carrera-21-1,9520.3,2314,Centro
+10,10,0,31,e-carrera-19-con-calle-9a-1,9776.8,2384,Villa David
+10,10,0,32,e-carrera-19-con-calle-12-1,10036.9,2455,Villa David
+10,10,0,33,e-carrera-19-con-calle-15-1,10325.6,2534,Villa David
+10,10,0,34,e-carrera-19-con-calle-18-1,10629.3,2617,Villa David
+10,10,0,35,e-carrera-19-con-calle-21-1,10928.0,2699,Villa David
+10,10,0,36,e-carrera-19-con-calle-24-1,11234.7,2783,Villa David
+10,10,0,37,e-carrera-19-con-calle-28-1,11628.5,2890,Villa David
+10,10,0,38,e-carrera-19-con-calle-31-1,11930.1,2973,Villa David
+10,10,0,39,e-carrera-19-con-calle-34-1,12229.2,3055,Villa David
+10,10,0,40,e-carrera-19-con-calle-37-1,12533.6,3138,Villa David
+10,10,0,41,e-carrera-19-con-calle-39a-1,12829.6,3219,Villa David
+10,10,0,42,e-calle-40-con-carrera-20-1,13071.7,3285,Villa David
+10,10,0,43,e-calle-40-con-carrera-23-2,13441.3,3386,Villa David
+10,10,0,44,e-calle-40-con-transversal-24c-2,13812.4,3488,Villa David
+10,10,0,45,e-calle-40-con-carrera-29-1,14223.5,3600,Villa David
+10,10,0,46,e-calle-40-con-carrera-30-2,14538.1,3664,Villa David
+10,10,0,47,e-calle-40-con-carrera-40-1,15010.1,3751,Villa David
+10,10,0,48,e-carrera-40-con-calle-40-2,15305.1,3832,Villa David
+10,10,0,49,e-carrera-40-cerca-de-calle-52-2,15821.3,3916,Villa David
+10,10,0,50,e-calle-52-con-carrera-40-2,16337.5,3999,Villa David
+10,10,0,51,e-calle-52-con-carrera-31-2,17027.3,4110,Villa David
+10,10,0,52,e-villa-david-1,17370.0,4169,Villa David
 13,13,0,1,e-la-bendicion-1,0.0,0,Nuevo Hospital
-13,13,0,2,e-via-rural-1,300.0,79,Nuevo Hospital
-13,13,0,3,e-cerca-de-carrera-7-oeste-1,599.9,158,Nuevo Hospital
-13,13,0,4,e-cerca-de-carrera-7-oeste-2,899.9,236,Nuevo Hospital
-13,13,0,5,e-cerca-de-carrera-7-oeste-3,1199.8,315,Nuevo Hospital
+13,13,0,2,e-via-rural-1,299.1,79,Nuevo Hospital
+13,13,0,3,e-cerca-de-carrera-7-oeste-1,598.1,157,Nuevo Hospital
+13,13,0,4,e-cerca-de-carrera-7-oeste-2,897.2,236,Nuevo Hospital
+13,13,0,5,e-cerca-de-carrera-7-oeste-3,1196.3,314,Nuevo Hospital
 13,13,0,6,e-calle-67-con-carrera-7-oeste-1,1602.7,421,Nuevo Hospital
-13,13,0,7,e-cerca-de-calle-55a-1,1899.9,499,Nuevo Hospital
+13,13,0,7,e-cerca-de-calle-55a-1,1898.9,499,Nuevo Hospital
 13,13,0,8,e-carrera-4-oeste-con-calle-62a-1,2246.7,590,Nuevo Hospital
 13,13,0,9,e-calle-60-con-carrera-1c-oeste-1,2688.9,706,Nuevo Hospital
 13,13,0,10,e-cerca-de-carrera-1-8,3177.6,784,Nuevo Hospital
@@ -416,13 +416,13 @@ pattern_id,route_id,direction_id,stop_sequence,stop_id,shape_dist_traveled,run_s
 13,13,0,28,e-calle-24-con-carrera-13a-1,9390.8,2132,Nuevo Hospital
 13,13,0,29,e-calle-24-con-carrera-16-1,9651.8,2201,Nuevo Hospital
 13,13,0,30,e-calle-24-con-carrera-19-1,9965.9,2283,Nuevo Hospital
-13,13,0,31,e-carrera-20-con-calle-22-1,10284.4,2367,Nuevo Hospital
-13,13,0,32,e-carrera-20-con-calle-19-1,10583.9,2446,Nuevo Hospital
-13,13,0,33,e-carrera-20-con-calle-16-1,10887.1,2525,Nuevo Hospital
-13,13,0,34,e-carrera-20-con-calle-13-1,11181.2,2603,Nuevo Hospital
-13,13,0,35,e-carrera-20-con-calle-10-1,11475.2,2680,Nuevo Hospital
-13,13,0,36,e-calle-9-con-carrera-18a-1,11767.1,2757,Nuevo Hospital
-13,13,0,37,e-marginal-de-la-selva-con-calle-10-1,12028.9,2825,Nuevo Hospital
+13,13,0,31,e-carrera-20-con-calle-23-1,10187.9,2342,Nuevo Hospital
+13,13,0,32,e-carrera-20-con-calle-20-1,10484.9,2420,Nuevo Hospital
+13,13,0,33,e-carrera-20-con-calle-17-1,10785.5,2499,Nuevo Hospital
+13,13,0,34,e-carrera-20-con-calle-14-1,11081.1,2576,Nuevo Hospital
+13,13,0,35,e-carrera-20-con-calle-11-1,11382.1,2655,Nuevo Hospital
+13,13,0,36,e-carrera-20-con-calle-9-1,11600.4,2713,Nuevo Hospital
+13,13,0,37,e-calle-9-con-marginal-de-la-selva-1,11865.3,2782,Nuevo Hospital
 13,13,0,38,e-marginal-de-la-selva-con-via-a-la-virgen-1,12289.6,2894,Nuevo Hospital
 13,13,0,39,e-cerca-de-via-de-acceso-hospital-1,12620.7,2981,Nuevo Hospital
 13,13,0,40,i-nuevo-hospital-1,12951.8,3068,La Bendición

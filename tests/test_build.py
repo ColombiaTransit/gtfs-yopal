@@ -91,6 +91,11 @@ class FeedTests(unittest.TestCase):
                 total += 1
         self.assertGreater(right / total, 0.9)
 
+    def test_route_2_goes_north_through_carrera_18(self):
+        name = {s["stop_id"]: s["stop_name"] for s in self.t["stops"]}
+        names = [name[s] for s, _ in self.patterns["2"]]
+        self.assertTrue(any(n.startswith("Carrera 18 ") for n in names[:names.index("Nuevo Hospital")]))
+
     def test_service_matches_the_published_hours(self):
         with open(b.ROOT / "research/service-2026-12.csv", encoding="utf-8") as f:
             published = {(r["route"], r["service_id"]): (r["start_time"] + ":00", r["end_time"] + ":00", int(r["headway_min"]) * 60) for r in csv.DictReader(f)}
